@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Список задач</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <main class="card" aria-labelledby="title">
+    <header class="heading">
+      <span class="mark" aria-hidden="true">✓</span>
+      <h1 id="title">Список задач</h1>
+    </header>
+
+    <form class="task-form" novalidate>
+      <label class="sr-only" for="task-input">Новая задача</label>
+      <input id="task-input" type="text" placeholder="Что нужно сделать?" autocomplete="off" required aria-describedby="input-error">
+      <button class="primary" type="submit">Добавить</button>
+    </form>
+    <p id="input-error" class="notice" role="status"></p>
+    <p id="storage-error" class="notice" role="status"></p>
+
+    <div class="filters" role="group" aria-label="Фильтр задач">
+      <button type="button" data-filter="all" aria-pressed="true" aria-controls="tasks">Все</button>
+      <button type="button" data-filter="active" aria-pressed="false" aria-controls="tasks">Активные</button>
+      <button type="button" data-filter="completed" aria-pressed="false" aria-controls="tasks">Выполненные</button>
+    </div>
+
+    <ul class="tasks" id="tasks" aria-label="Задачи"></ul>
+    <div class="empty" id="empty" role="status">
+      <span class="empty-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+      <strong id="empty-title"></strong>
+      <p id="empty-description"></p>
+    </div>
+
+    <footer class="footer">
+      <span id="remaining" role="status">Осталось 0 задач</span>
+      <button id="clear" type="button" disabled>Очистить выполненные</button>
+    </footer>
+
+    <template id="task-template">
+      <li class="task">
+        <label class="task-label">
+          <input class="checkbox" type="checkbox">
+          <span class="task-text"></span>
+        </label>
+        <button class="delete" type="button" aria-label="Удалить задачу">
+          <span class="trash" aria-hidden="true"></span>
+        </button>
+      </li>
+    </template>
+  </main>
+</body>
+</html>
